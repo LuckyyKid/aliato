@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rénovation de salle de bain à Montréal | MKCLM Construction</title>
+<meta name="description" content="Salles de bain et céramique faites au millimètre. Concevez votre salle de bain en 3D et recevez une ébauche de soumission poste par poste. Montréal, Laval, Rive-Nord et Rive-Sud. Licence RBQ 5852-9470-01.">
+<link rel="preload" href="polices/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<!--
+  Maquette de démonstration TDIA pour MKCLM Construction (méthode Arcline : le site est un outil pour concevoir son projet).
+  Couches : fond quadrillé, grands mots derrière, la salle 3D (toile fixe), puis textes et boutons devant.
+-->
+<a class="aller" href="#configurer">Aller au configurateur</a>
+<div class="quadrille" aria-hidden="true"></div>
+<canvas id="scene3d" aria-hidden="true"></canvas>
+<div id="cotes" class="cotes" aria-hidden="true"></div>
+
+<header class="entete">
+  <a href="#accueil" class="logo"><img src="images/logo-mkclm.png" alt="MKCLM Construction"></a>
+  <nav class="menu">
+    <a href="#chantier">Derrière vos murs</a>
+    <a href="#configurer">Concevoir en 3D</a>
+    <a href="#realisations">Réalisations</a>
+    <a href="#questions">Questions</a>
+  </nav>
+  <a class="tel" href="tel:+15146389215">(514) 638-9215</a>
+  <button class="bouton bleu petit" data-ouvrir-formulaire>Demander ma soumission</button>
+</header>
+
+<!-- 1. ACCUEIL : la salle de bain finie, posée à droite du titre -->
+<section id="accueil" class="scene ac" data-scene="accueil">
+  <div class="colle fond"><p class="ac-geant" aria-hidden="true">±1 mm</p></div>
+  <div class="colle devant">
+    <div class="ac-texte">
+      <p class="sur">Rénovation de salles de bain, Grand Montréal. Licence RBQ 5852-9470-01</p>
+      <h1>Salles de bain et céramique, faites au <em>millimètre.</em></h1>
+      <p class="ac-intro">Un seul entrepreneur, tout par écrit, de la soumission à l'inspection finale. Montréal, Laval, Rive-Nord et Rive-Sud.</p>
+      <div class="ac-boutons">
+        <a class="bouton bleu" href="#configurer">Concevoir ma salle de bain en 3D</a>
+        <button class="bouton contour" data-ouvrir-formulaire>Demander ma soumission</button>
+      </div>
+      <dl class="ac-faits">
+        <div><dt>Depuis</dt><dd>2024</dd></div>
+        <div><dt>Projets livrés</dt><dd>20+</dd></div>
+        <div><dt>Rappel</dt><dd>2 jours</dd></div>
+      </dl>
+    </div>
+    <p class="ac-indice">Faites défiler : on vous montre ce qu'il y a derrière les murs.</p>
+  </div>
+</section>
+
+<!-- 2. LE CHANTIER : la même pièce se reconstruit, couche par couche -->
+<section id="chantier" class="scene ch" data-scene="chantier">
+  <div class="colle devant">
+    <div class="ch-texte">
+      <p class="sur">Engagement 02 : vérifié avant d'être fermé</p>
+      <h2>Ce qu'il y a derrière vos murs.</h2>
+      <p class="ch-intro">Une fois la céramique posée, vous ne verrez plus jamais l'étanchéité. Nous, on la photographie, et vous recevez le dossier à la fin.</p>
+      <ol class="ch-etapes">
+        <li class="ch-etape"><img src="images/ossature-isolation.webp" alt="Murs ouverts, montants et isolant rose sur un chantier MKCLM" loading="lazy"><div><strong>Ossature et isolation</strong><p>Les murs ouverts, les montants vérifiés, l'isolant en place.</p></div></li>
+        <li class="ch-etape"><img src="images/bain-gypse.webp" alt="Bain installé et murs préparés avant la céramique" loading="lazy"><div><strong>Étanchéité vérifiée et photographiée</strong><p>La membrane est posée dans la zone mouillée, vérifiée, puis photographiée avant qu'on ferme.</p></div></li>
+        <li class="ch-etape"><img src="images/pose-nivellement.webp" alt="Pose de céramique avec système de nivellement orange" loading="lazy"><div><strong>Céramique posée au millimètre</strong><p>Chaque tuile est mise à niveau avec des croisillons, comme sur cette photo de chantier.</p></div></li>
+        <li class="ch-etape"><img src="images/piece-finie.webp" alt="La même salle de bain, céramique terminée" loading="lazy"><div><strong>Finitions et inspection avec vous</strong><p>Vanité, robinetterie, miroir. On inspecte ensemble avant de partir.</p></div></li>
+      </ol>
+      <div class="ch-barre" aria-hidden="true"><i></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. LE CONFIGURATEUR : la maquette à gauche, les choix à droite -->
+<section id="configurer" class="scene co" data-scene="configurer">
+  <div class="co-grille">
+    <div id="co-scene" class="co-scene" aria-label="Maquette 3D de votre salle de bain. Glissez pour la tourner.">
+      <div class="co-outils">
+        <span class="co-aide">Glissez pour tourner</span>
+        <button id="co-cotes" class="pastille" aria-pressed="false">Cotes en mm</button>
+        <button id="co-miroir" class="pastille" aria-pressed="true">Miroir rétroéclairé <b>Oui</b></button>
+      </div>
+    </div>
+    <div class="co-panneau">
+      <h2>Concevez votre salle de bain.</h2>
+      <p class="co-intro">Six choix. La pièce se refait à chaque clic, et votre ébauche de soumission aussi.</p>
+      <div id="co-onglets" class="co-onglets"></div>
+      <div id="co-questions"></div>
+      <p id="co-note" class="co-note" role="status"></p>
+      <a class="bouton bleu large" href="#soumission">Voir mon ébauche de soumission</a>
+    </div>
+  </div>
+</section>
+
+<!-- 4. L'ÉBAUCHE DE SOUMISSION : poste par poste, sans prix inventé -->
+<section id="soumission" class="scene so" data-scene="soumission">
+  <div class="so-grille">
+    <article class="so-feuille">
+      <header class="so-tete">
+        <div><strong>MKCLM Construction</strong><span>RBQ 5852-9470-01</span></div>
+        <div class="so-type"><strong>Ébauche de soumission</strong><span id="so-piece">Pièce moyenne, environ 60 pi²</span></div>
+      </header>
+      <ol id="so-postes" class="so-postes"></ol>
+      <h3>Cinq choix font varier votre prix.</h3>
+      <ul id="so-variables" class="so-variables"></ul>
+      <footer class="so-pied">
+        <p>Détaillée poste par poste, avant taxes. Votre prix est établi après la visite, selon les travaux et les matériaux retenus.</p>
+        <button class="bouton bleu" data-ouvrir-formulaire>Envoyer mon ébauche à MKCLM</button>
+      </footer>
+    </article>
+  </div>
+</section>
+
+<!-- 5. RÉALISATIONS (la maquette 3D s'efface à partir d'ici) -->
+<section id="realisations" class="re" data-scene="fin">
+  <div class="re-tete">
+    <h2>Des salles de bain qu'on ne refait pas deux fois.</h2>
+    <p>Trois chantiers de MKCLM. Chargez-en un dans la maquette pour partir de là.</p>
+  </div>
+  <div id="re-cartes" class="re-cartes"></div>
+</section>
+
+<!-- 6. PENDANT ET APRÈS, sur la même pièce -->
+<section class="aa">
+  <div class="aa-texte">
+    <h2>La même pièce, pendant la pose et une fois finie.</h2>
+    <p>Les croisillons orange tiennent chaque tuile à niveau pendant que la colle prend. Glissez pour voir le résultat.</p>
+  </div>
+  <div class="aa-photos">
+    <img src="images/pose-nivellement.webp" alt="Pendant : céramique effet marbre en pose, avec croisillons de nivellement">
+    <img id="aa-apres" src="images/piece-finie.webp" alt="Après : la même pièce, céramique terminée">
+    <span id="aa-ligne" class="aa-ligne" aria-hidden="true"></span>
+    <span class="aa-mot gauche">Après</span><span class="aa-mot droite">Pendant</span>
+    <input id="aa-curseur" type="range" min="0" max="100" value="55" aria-label="Comparer pendant et après">
+  </div>
+</section>
+
+<!-- 7. LES ENGAGEMENTS ÉCRITS -->
+<section class="en">
+  <p class="en-phrase">Vous ne choisissez pas un entrepreneur pour la céramique qu'on voit. Vous le choisissez pour ce qu'il y a dessous.</p>
+  <div class="en-grille">
+    <div><b>01</b><h3>Tout par écrit.</h3><p>Votre soumission, votre contrat et votre échéancier sont écrits. Tout changement est approuvé par écrit avant d'être fait.</p></div>
+    <div><b>02</b><h3>Vérifié avant d'être fermé.</h3><p>Votre étanchéité est vérifiée et photographiée avant de fermer les murs. Vous recevez un dossier photo à la fin.</p></div>
+    <div><b>03</b><h3>Un chantier propre.</h3><p>Planchers et meubles protégés, chantier nettoyé chaque jour, échéancier remis avant le début.</p></div>
+    <div><b>04</b><h3>On revient.</h3><p>On inspecte avec vous. Un souci après les travaux ? On revient pour les défauts d'exécution couverts.</p></div>
+  </div>
+</section>
+
+<!-- 8. CE QUI SE PASSE APRÈS, ET LES QUESTIONS -->
+<section id="questions" class="qu">
+  <div class="qu-apres">
+    <h2>Ce qui se passe après votre demande.</h2>
+    <ol>
+      <li><b>1</b><div><strong>Vous décrivez votre projet</strong><p>Avec votre ébauche du configurateur, si vous en avez fait une.</p></div></li>
+      <li><b>2</b><div><strong>On vous rappelle d'ici 2 jours ouvrables</strong><p>Pour fixer la visite.</p></div></li>
+      <li><b>3</b><div><strong>Visite, mesures et prix écrit</strong><p>Vous recevez une soumission détaillée, poste par poste.</p></div></li>
+    </ol>
+    <button class="bouton bleu" data-ouvrir-formulaire>Demander ma soumission</button>
+  </div>
+  <div class="qu-faq">
+    <details open><summary>Faites-vous la plomberie et l'électricité ?</summary><p>Pour l'électricité et la plomberie, on coordonne des maîtres licenciés : vous n'avez qu'un seul interlocuteur.</p></details>
+    <details><summary>Que couvre votre garantie ?</summary><p>Une garantie écrite d'un an sur la main-d'œuvre. Un souci après les travaux ? On revient pour les défauts d'exécution couverts.</p></details>
+    <details><summary>Travaillez-vous dans ma ville ?</summary><p>À Montréal, à Laval, sur la Rive-Nord et sur la Rive-Sud.</p></details>
+    <details><summary>Quand aurai-je une réponse ?</summary><p>On vous rappelle d'ici 2 jours ouvrables.</p></details>
+    <details><summary>Comment mon projet est-il planifié ?</summary><p>Un échéancier écrit vous est remis avant le début des travaux.</p></details>
+    <details><summary>Comment gérez-vous les changements ?</summary><p>Tout changement est approuvé par écrit avant d'être fait.</p></details>
+    <details><summary>Pourquoi aucun prix sur le site ?</summary><p>Pas de prix au pied carré lancé au hasard. On visite, on mesure, puis chaque poste de votre projet est inscrit dans une soumission écrite, avant taxes.</p></details>
+  </div>
+</section>
+
+<!-- 9. PIED DE PAGE -->
+<footer class="pied">
+  <div class="pied-appel">
+    <h2>Parlons de votre <em>projet.</em></h2>
+    <button class="bouton bleu" data-ouvrir-formulaire>Demander ma soumission</button>
+    <a class="bouton contour" href="tel:+15146389215">(514) 638-9215</a>
+  </div>
+  <div class="pied-colonnes">
+    <div><img class="pied-logo" src="images/logo-mkclm.png" alt="MKCLM Construction"><p>Salles de bain et céramique, faites au millimètre.</p></div>
+    <div><strong>Garanties</strong><p>Licence RBQ 5852-9470-01<br>Cautionnement de 20 000 $, L'Unique assurances<br>Responsabilité civile de 2 000 000 $, Lloyd's<br>Garantie écrite d'un an sur la main-d'œuvre</p></div>
+    <div><strong>Nous joindre</strong><p>(514) 638-9215<br>info@mkclmconstruction.ca<br>Lundi au vendredi, de 7 h à 17 h<br>Samedi et dimanche, de 8 h à 15 h</p></div>
+    <div><strong>Zone desservie</strong><p>Montréal<br>Laval<br>Rive-Nord<br>Rive-Sud</p></div>
+  </div>
+  <p class="pied-note">Maquette de démonstration réalisée par TDIA à partir des contenus publics de mkclmconstruction.ca. La maquette 3D est une illustration : le formulaire n'envoie rien.</p>
+</footer>
+
+<!-- LE FORMULAIRE EN ÉTAPES : qualifier d'abord, les coordonnées ensuite -->
+<dialog id="formulaire" class="fo">
+  <div class="fo-tete"><span id="fo-compte">Étape 1 sur 4</span><button id="fo-retour" class="lien">Retour</button><button id="fo-fermer" class="lien">Fermer</button></div>
+  <div class="fo-etape">
+    <h2>Votre projet</h2>
+    <p id="fo-resume" class="fo-resume"></p>
+    <p class="fo-question">Dans quelle ville ?</p>
+    <div class="fo-tuiles" data-question="ville"><button>Montréal</button><button>Laval</button><button>Rive-Nord</button><button>Rive-Sud</button></div>
+  </div>
+  <div class="fo-etape" hidden>
+    <h2>Quand voulez-vous commencer ?</h2>
+    <div class="fo-tuiles" data-question="quand"><button>D'ici un mois</button><button>Dans 1 à 3 mois</button><button>Dans 3 à 6 mois</button><button>Je me renseigne</button></div>
+  </div>
+  <div class="fo-etape" hidden>
+    <h2>Qui prend la décision ?</h2>
+    <div class="fo-tuiles" data-question="decision"><button>Moi</button><button>Moi, avec mon conjoint</button><button>Un syndicat de copropriété</button><button>Je loue la propriété</button></div>
+  </div>
+  <form id="fo-coordonnees" class="fo-etape" hidden novalidate>
+    <h2>Où vous rappeler ?</h2>
+    <label>Prénom<input id="fo-prenom" autocomplete="given-name"></label>
+    <label>Téléphone<input type="tel" autocomplete="tel" inputmode="tel"></label>
+    <label>Courriel<input type="email" autocomplete="email"></label>
+    <label>Code postal<input id="fo-postal" autocomplete="postal-code" placeholder="H2X 1Y4"></label>
+    <p id="fo-erreur" class="fo-erreur" role="alert"></p>
+    <button class="bouton bleu large" type="submit">Envoyer ma demande</button>
+    <p class="fo-petit">Réponse en 2 jours ouvrables. Vos informations restent chez MKCLM.</p>
+  </form>
+  <div class="fo-etape" hidden>
+    <h2 id="fo-merci-titre">Merci.</h2>
+    <p>On vous rappelle d'ici 2 jours ouvrables pour fixer la visite. Votre ébauche est jointe à la demande.</p>
+    <p class="fo-petit">Démonstration : rien n'a été envoyé.</p>
+  </div>
+</dialog>
+
+<script src="lib/three.min.js"></script>
+<script src="lib/RoomEnvironment.js"></script>
+<script src="reglages.js"></script>
+<script src="salle3d.js"></script>
+<script src="configurateur.js"></script>
+<script src="defilement.js"></script>
+</body>
+</html>
